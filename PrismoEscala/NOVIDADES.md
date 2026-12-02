@@ -1,3 +1,6 @@
-- **Assistente de voz 🎙️:** toque no microfone e fale, por exemplo, "agende academia dia 28 de novembro". Se faltar o horário, ele pergunta "de que horas até que horas?" e responde em voz alta
-- Também responde: "o que tenho amanhã?", "quando é meu próximo plantão?" e "quando eu recebo?"
-- **Eventos no calendário:** o nome do evento agora aparece no quadrinho do dia, junto com o horário do plantão
+- **Alarmes igual ao despertador do celular ⏰:** tela cheia mesmo bloqueado, som de alarme subindo aos poucos, vibração e botões Adiar e Parar
+- Alarmes para **acordar**, **sair de casa**, **início** e **fim do intervalo** (Ajustes › Alarmes), com escolha do som e da soneca
+- **Intervalo na escala:** configure o horário do intervalo (e um diferente para os dias especiais)
+- **Bater o ponto:** aviso na entrada, no intervalo, na volta e na saída, com botão "Bati o ponto" que já registra o horário
+- **Registro de ponto** no dia do calendário, com horários previstos e batidos
+- Nova logo no ícone e na abertura do app
