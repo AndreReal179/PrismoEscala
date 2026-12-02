@@ -7,5 +7,6 @@ import android.content.Intent
 class BootReceiver : BroadcastReceiver() {
     override fun onReceive(ctx: Context, intent: Intent) {
         Agendador.reagendar(ctx)
+        Despertador.reagendar(ctx)
     }
 }

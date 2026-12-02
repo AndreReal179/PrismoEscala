@@ -42,6 +42,7 @@ class MainActivity : Activity() {
         private const val REQ_IMPORT = 22
         private const val REQ_NOTIF = 23
         private const val REQ_VOZ = 24
+        private const val REQ_SOM = 25
         private const val PREFS_DADOS = "dados"
     }
 
@@ -151,6 +152,13 @@ class MainActivity : Activity() {
                 } catch (e: Exception) {}
             }
             if (resultCode == RESULT_OK) web.evaluateJavascript("window.aoExportar&&window.aoExportar($ok)", null)
+        } else if (requestCode == REQ_SOM) {
+            if (resultCode == RESULT_OK) {
+                @Suppress("DEPRECATION")
+                val u: Uri? = data?.getParcelableExtra(android.media.RingtoneManager.EXTRA_RINGTONE_PICKED_URI)
+                Despertador.salvarSom(this, u?.toString() ?: "")
+                web.evaluateJavascript("window.aoSomEscolhido&&window.aoSomEscolhido()", null)
+            }
         } else if (requestCode == REQ_VOZ) {
             val txt = if (resultCode == RESULT_OK)
                 data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull() else null
@@ -239,6 +247,53 @@ class MainActivity : Activity() {
                 }
             }
         }
+
+        @JavascriptInterface
+        fun agendarAlarmes(json: String) { thread { Despertador.agendar(applicationContext, json) } }
+
+        @JavascriptInterface
+        fun testarAlarme(adiar: Int) { Despertador.testar(applicationContext, if (adiar > 0) adiar else 5) }
+
+        @JavascriptInterface
+        fun escolherSom() {
+            runOnUiThread {
+                val atual = Despertador.somUri(ctx)
+                val i = Intent(android.media.RingtoneManager.ACTION_RINGTONE_PICKER).apply {
+                    putExtra(android.media.RingtoneManager.EXTRA_RINGTONE_TYPE, android.media.RingtoneManager.TYPE_ALARM)
+                    putExtra(android.media.RingtoneManager.EXTRA_RINGTONE_TITLE, "Som do alarme")
+                    putExtra(android.media.RingtoneManager.EXTRA_RINGTONE_SHOW_SILENT, false)
+                    putExtra(android.media.RingtoneManager.EXTRA_RINGTONE_SHOW_DEFAULT, true)
+                    putExtra(android.media.RingtoneManager.EXTRA_RINGTONE_EXISTING_URI,
+                        if (atual.isBlank()) android.media.RingtoneManager.getDefaultUri(android.media.RingtoneManager.TYPE_ALARM) else Uri.parse(atual))
+                }
+                try { startActivityForResult(i, REQ_SOM) } catch (e: Exception) {
+                    Toast.makeText(ctx, "Não foi possível abrir a lista de sons", Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+
+        @JavascriptInterface
+        fun nomeSom(): String {
+            val s = Despertador.somUri(ctx)
+            if (s.isBlank()) return "Padrão de alarme do celular"
+            return try { android.media.RingtoneManager.getRingtone(ctx, Uri.parse(s))?.getTitle(ctx) ?: "Personalizado" } catch (e: Exception) { "Personalizado" }
+        }
+
+        @JavascriptInterface
+        fun podeTelaCheia(): Boolean =
+            Build.VERSION.SDK_INT < 34 || getSystemService(NotificationManager::class.java).canUseFullScreenIntent()
+
+        @JavascriptInterface
+        fun abrirTelaCheia() {
+            if (Build.VERSION.SDK_INT >= 34) runOnUiThread {
+                try {
+                    startActivity(Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, Uri.parse("package:$packageName")))
+                } catch (e: Exception) {}
+            }
+        }
+
+        @JavascriptInterface
+        fun lerPontos(): String = PontoReceiver.lerELimpar(ctx)
 
         @JavascriptInterface
         fun testarNotificacao() {

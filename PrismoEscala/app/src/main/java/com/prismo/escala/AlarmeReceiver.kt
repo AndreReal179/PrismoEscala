@@ -12,7 +12,9 @@ class AlarmeReceiver : BroadcastReceiver() {
             intent.getStringExtra("titulo") ?: "Prismo Escala",
             intent.getStringExtra("texto") ?: "",
             intent.getStringExtra("canal") ?: "plantao",
-            intent.getStringExtra("aba") ?: ""
+            intent.getStringExtra("aba") ?: "",
+            intent.getStringExtra("ponto") ?: "",
+            intent.getStringExtra("dia") ?: ""
         )
     }
 }
