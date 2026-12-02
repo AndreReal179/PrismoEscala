@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Tema" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/fundo</item>
+        <item name="android:statusBarColor">@color/fundo</item>
+        <item name="android:navigationBarColor">@color/fundo</item>
+        <item name="android:colorAccent">#6D7CFF</item>
+        <item name="android:windowSplashScreenBackground">@color/icone_fundo</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_logo_frente</item>
+    </style>
+</resources>
